@@ -1,0 +1,12 @@
+# Local-Only Offline Ingestion & Evaluation Dependencies
+# NEVER install this on the 512 MB Render production server.
+-r requirements.txt
+
+# Layout-aware PDF parsing & HybridChunker
+docling>=2.0.0,<3.0.0
+
+# Automated RAG Evaluation (RAGAS with Gemini + free embeddings)
+ragas>=0.2.0,<1.0.0
+langchain-google-genai>=2.0.0,<3.0.0
+langchain-community>=0.3.0,<1.0.0
+datasets>=3.0.0,<4.0.0

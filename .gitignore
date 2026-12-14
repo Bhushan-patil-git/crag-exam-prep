@@ -1,0 +1,30 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Model & Cache Directories (FastEmbed / FlashRank / Docling)
+.cache/
+fastembed_cache/
+flashrank_cache/
+
+# Next.js / Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/dist/
+
+# Logs & OS Files
+*.log
+.DS_Store
+Thumbs.db

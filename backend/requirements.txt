@@ -1,0 +1,20 @@
+# Online FastAPI Backend Dependencies (Render 512 MB Free-Tier Safe)
+# Heavy offline tools (docling, ragas) live in requirements-ingest.txt
+
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.32.0,<1.0.0
+pydantic>=2.9.0,<3.0.0
+pydantic-settings>=2.6.0,<3.0.0
+python-multipart>=0.0.12
+
+# Vector DB & Local CPU Embeddings (Dense + BM25 Sparse)
+qdrant-client[fastembed]>=1.12.0,<2.0.0
+
+# Lightweight CPU Cross-Encoder Reranker
+flashrank>=0.2.9,<1.0.0
+
+# Google Gemini SDK
+google-genai>=1.0.0,<2.0.0
+
+# Lightweight PDF parser for Custom Workspace Mode ("Upload Your Own PDF")
+pypdf>=5.0.0,<6.0.0
