@@ -44,8 +44,8 @@ class Settings(BaseSettings):
 
     # Guardrails & Upload Caps
     daily_rate_limit: int = 15
-    max_upload_size_mb: int = 5
-    max_upload_pages: int = 50
+    max_upload_size_mb: int = 10
+    max_upload_pages: int = 120
 
     @field_validator("cors_origins", "enabled_subjects", mode="before")
     @classmethod
