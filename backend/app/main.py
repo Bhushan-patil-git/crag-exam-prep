@@ -1,5 +1,6 @@
 """FastAPI entrypoint for the Advanced Corrective RAG (CRAG) Exam Preparation Platform."""
 
+from contextlib import asynccontextmanager
 from typing import Optional
 
 from fastapi import FastAPI, File, Header, HTTPException, UploadFile
@@ -8,15 +9,28 @@ from fastapi.responses import StreamingResponse
 
 from app.config import get_settings
 from app.rag.crag_router import stream_crag_response
+from app.rag.qdrant_client import get_dense_model, get_sparse_model
+from app.rag.reranker import get_reranker
 from app.schemas import HealthResponse, QueryRequest, UploadResponse, WorkspaceMode
 from app.services.upload_handler import process_custom_pdf
 
 settings = get_settings()
 
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    """Pre-warm ONNX embedding and reranker models once at startup."""
+    get_dense_model()
+    get_sparse_model()
+    get_reranker()
+    yield
+
+
 app = FastAPI(
     title="CRAG Exam Preparation API",
     description="Hybrid Search + FlashRank Reranking + Corrective RAG Exam Assistant",
     version="0.1.0",
+    lifespan=lifespan,
 )
 
 app.add_middleware(

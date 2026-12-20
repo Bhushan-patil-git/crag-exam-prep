@@ -17,6 +17,7 @@ env/
 .cache/
 fastembed_cache/
 flashrank_cache/
+qdrant_data/
 
 # Next.js / Frontend
 frontend/node_modules/

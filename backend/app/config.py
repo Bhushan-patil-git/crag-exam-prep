@@ -1,10 +1,10 @@
 """Application configuration loaded from environment variables."""
 
 from functools import lru_cache
-from typing import List
+from typing import Annotated, List
 
 from pydantic import field_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -18,13 +18,13 @@ class Settings(BaseSettings):
 
     # Application
     app_env: str = "development"
-    cors_origins: List[str] = ["http://localhost:3000"]
-    enabled_subjects: List[str] = ["DBMS"]
+    cors_origins: Annotated[List[str], NoDecode] = ["http://localhost:3000"]
+    enabled_subjects: Annotated[List[str], NoDecode] = ["DBMS"]
 
     # Google Gemini API
     gemini_api_key: str = ""
-    router_model: str = "gemini-2.5-flash-lite"
-    generator_model: str = "gemini-2.5-flash"
+    router_model: str = "gemini-3.5-flash-lite"
+    generator_model: str = "gemini-3.8-flash"
 
     # Qdrant Cloud
     qdrant_url: str = ""

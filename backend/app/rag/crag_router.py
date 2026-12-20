@@ -83,6 +83,7 @@ def rewrite_and_extract_filters(
                 response_mime_type="application/json",
                 response_schema=QueryRewriteResult,
                 temperature=0.0,
+                thinking_config=types.ThinkingConfig(thinking_budget=0),
             ),
         )
         parsed = QueryRewriteResult.model_validate_json(response.text)
@@ -116,6 +117,14 @@ def grade_relevance(
             reason="No matching chunks were retrieved from the corpus.",
         )
 
+    # Fast short-circuit: skip Grader LLM call when FlashRank top score is clearly off-topic
+    if chunks[0].score < 0.10:
+        return CRAGGradeResult(
+            is_relevant=False,
+            confidence=round(chunks[0].score, 2),
+            reason="Top reranked chunk score is below relevance threshold.",
+        )
+
     settings = get_settings()
     context_text = format_context_chunks(chunks)
     prompt = f"Question: {query}\n\nRetrieved Chunks:\n{context_text}"
@@ -129,6 +138,7 @@ def grade_relevance(
                 response_mime_type="application/json",
                 response_schema=CRAGGradeResult,
                 temperature=0.0,
+                thinking_config=types.ThinkingConfig(thinking_budget=0),
             ),
         )
         return CRAGGradeResult.model_validate_json(response.text)
@@ -210,6 +220,7 @@ async def stream_crag_response(
             config=types.GenerateContentConfig(
                 system_instruction=system_prompt,
                 temperature=0.3 if grounded else 0.5,
+                thinking_config=types.ThinkingConfig(thinking_budget=0),
             ),
         )
 

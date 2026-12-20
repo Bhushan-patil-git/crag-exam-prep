@@ -21,9 +21,12 @@ class RetrievedChunk:
 
 @lru_cache
 def get_qdrant_client() -> QdrantClient:
-    """Return a cached QdrantClient instance."""
+    """Return a cached QdrantClient (supports Cloud/Docker URLs or local disk path)."""
     settings = get_settings()
-    return QdrantClient(url=settings.qdrant_url, api_key=settings.qdrant_api_key)
+    if settings.qdrant_url.startswith(("http://", "https://")):
+        return QdrantClient(url=settings.qdrant_url, api_key=settings.qdrant_api_key or None)
+    local_path = settings.qdrant_url or "./qdrant_data"
+    return QdrantClient(path=local_path)
 
 
 @lru_cache

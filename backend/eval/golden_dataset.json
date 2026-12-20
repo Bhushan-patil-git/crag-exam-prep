@@ -1,0 +1,162 @@
+[
+  {
+    "id": "dbms_01",
+    "subject": "DBMS",
+    "category": "direct_syllabus",
+    "expected_source": "syllabus_grounded",
+    "question": "What are the ACID properties of a database transaction?",
+    "ground_truth": "ACID stands for Atomicity (all-or-nothing execution), Consistency (database moves from one valid state to another), Isolation (concurrent transactions do not interfere), and Durability (committed changes persist even after system failure)."
+  },
+  {
+    "id": "dbms_02",
+    "subject": "DBMS",
+    "category": "direct_syllabus",
+    "expected_source": "syllabus_grounded",
+    "question": "Explain the difference between 3NF and BCNF with an example.",
+    "ground_truth": "A relation is in 3NF if for every non-trivial functional dependency X -> A, either X is a superkey or A is a prime attribute. BCNF is stricter: for every non-trivial functional dependency X -> A, X must be a superkey, disallowing dependencies where a non-superkey determines a prime attribute."
+  },
+  {
+    "id": "dbms_03",
+    "subject": "DBMS",
+    "category": "direct_syllabus",
+    "expected_source": "syllabus_grounded",
+    "question": "What is a lossless-join decomposition and how is it checked for a binary decomposition?",
+    "ground_truth": "A decomposition of R into R1 and R2 is lossless-join if joining R1 and R2 recovers R without spurious tuples. For a binary decomposition, it is lossless if and only if (R1 intersect R2) -> R1 or (R1 intersect R2) -> R2 holds in F+."
+  },
+  {
+    "id": "dbms_04",
+    "subject": "DBMS",
+    "category": "direct_syllabus",
+    "expected_source": "syllabus_grounded",
+    "question": "Differentiate between primary key, candidate key, and superkey.",
+    "ground_truth": "A superkey is any set of attributes that uniquely identifies tuples in a relation. A candidate key is a minimal superkey with no redundant attributes. The primary key is the single candidate key chosen by the database designer to identify tuples."
+  },
+  {
+    "id": "dbms_05",
+    "subject": "DBMS",
+    "category": "direct_syllabus",
+    "expected_source": "syllabus_grounded",
+    "question": "What are the three levels of the ANSI-SPARC three-schema architecture?",
+    "ground_truth": "The three levels are the External (view) level describing user-specific views, the Conceptual (logical) level describing the overall database structure and constraints, and the Internal (physical) level describing physical storage structures and access paths."
+  },
+  {
+    "id": "dbms_06",
+    "subject": "DBMS",
+    "category": "sql_query",
+    "expected_source": "syllabus_grounded",
+    "question": "Write an SQL query to find the second highest salary from an Employees table.",
+    "ground_truth": "SELECT MAX(salary) FROM Employees WHERE salary < (SELECT MAX(salary) FROM Employees); or using ORDER BY salary DESC LIMIT 1 OFFSET 1."
+  },
+  {
+    "id": "dbms_07",
+    "subject": "DBMS",
+    "category": "sql_query",
+    "expected_source": "syllabus_grounded",
+    "question": "What is the difference between WHERE and HAVING clauses in SQL?",
+    "ground_truth": "WHERE filters individual rows before grouping and cannot use aggregate functions, whereas HAVING filters groups created by GROUP BY and can evaluate aggregate conditions such as COUNT or SUM."
+  },
+  {
+    "id": "dbms_08",
+    "subject": "DBMS",
+    "category": "sql_query",
+    "expected_source": "syllabus_grounded",
+    "question": "Explain the difference between INNER JOIN and LEFT OUTER JOIN in SQL.",
+    "ground_truth": "INNER JOIN returns only rows with matching keys in both tables, while LEFT OUTER JOIN returns all rows from the left table and matching rows from the right table, filling unmatched right-side columns with NULL."
+  },
+  {
+    "id": "dbms_09",
+    "subject": "DBMS",
+    "category": "numerical_normalization",
+    "expected_source": "syllabus_grounded",
+    "question": "Given relation R(A, B, C, D) with functional dependencies A -> B, B -> C, and C -> D, find the candidate key and highest normal form.",
+    "ground_truth": "The closure of A (A+) is {A, B, C, D}, so A is the sole candidate key. Since B -> C and C -> D are transitive dependencies from non-prime attributes to non-prime attributes, R is in 2NF but not in 3NF."
+  },
+  {
+    "id": "dbms_10",
+    "subject": "DBMS",
+    "category": "numerical_normalization",
+    "expected_source": "syllabus_grounded",
+    "question": "What are Armstrong's axioms for functional dependencies?",
+    "ground_truth": "Armstrong's three primary inference rules are Reflexivity (if Y is a subset of X, then X -> Y), Augmentation (if X -> Y, then XZ -> YZ), and Transitivity (if X -> Y and Y -> Z, then X -> Z)."
+  },
+  {
+    "id": "dbms_11",
+    "subject": "DBMS",
+    "category": "multi_concept",
+    "expected_source": "syllabus_grounded",
+    "question": "How does Two-Phase Locking (2PL) guarantee conflict serializability, and what is its main drawback?",
+    "ground_truth": "2PL enforces a growing phase (only acquiring locks) followed by a shrinking phase (only releasing locks), which prevents cyclic wait-for dependencies among conflict operations and guarantees conflict serializability. Its main drawback is that it can cause deadlocks and cascading aborts (unless Strict 2PL is used)."
+  },
+  {
+    "id": "dbms_12",
+    "subject": "DBMS",
+    "category": "multi_concept",
+    "expected_source": "syllabus_grounded",
+    "question": "Compare B+ Trees and B-Trees for database indexing.",
+    "ground_truth": "In a B+ Tree, data pointers are stored only in leaf nodes and all leaf nodes are linked sequentially, allowing higher fanout in internal nodes and faster range queries. In a B-Tree, data pointers can reside in both internal and leaf nodes."
+  },
+  {
+    "id": "dbms_13",
+    "subject": "DBMS",
+    "category": "multi_concept",
+    "expected_source": "syllabus_grounded",
+    "question": "Explain dirty read, non-repeatable read, and phantom read concurrency anomalies.",
+    "ground_truth": "A dirty read occurs when a transaction reads uncommitted data from another transaction. A non-repeatable read occurs when a transaction re-reads a row and sees modified/deleted values committed by another transaction. A phantom read occurs when a re-executed range query returns new rows inserted by another committed transaction."
+  },
+  {
+    "id": "dbms_14",
+    "subject": "DBMS",
+    "category": "multi_concept",
+    "expected_source": "syllabus_grounded",
+    "question": "How do precedence graphs test whether a schedule is conflict serializable?",
+    "ground_truth": "A precedence (serialization) graph creates a node for each transaction and a directed edge Ti -> Tj whenever Ti executes a conflicting operation (read-write, write-read, or write-write on the same data item) before Tj. The schedule is conflict serializable if and only if the graph is acyclic."
+  },
+  {
+    "id": "dbms_15",
+    "subject": "DBMS",
+    "category": "multi_concept",
+    "expected_source": "syllabus_grounded",
+    "question": "What is Write-Ahead Logging (WAL) in database recovery, and how do REDO and UNDO work?",
+    "ground_truth": "Write-Ahead Logging requires log records describing a modification to be flushed to stable storage before the corresponding dirty data page is written to disk. During crash recovery, UNDO rolls back uncommitted transactions while REDO replays committed transactions whose changes may not have reached disk."
+  },
+  {
+    "id": "dbms_16",
+    "subject": "DBMS",
+    "category": "direct_syllabus",
+    "expected_source": "syllabus_grounded",
+    "question": "What is the difference between a dense index and a sparse index?",
+    "ground_truth": "A dense index contains an index entry for every search-key value in the data file, whereas a sparse index contains entries only for some search-key values (typically one per data block) and requires the data file to be sorted on the search key."
+  },
+  {
+    "id": "dbms_17",
+    "subject": "DBMS",
+    "category": "out_of_syllabus_trap",
+    "expected_source": "general_ai",
+    "question": "How does Kubernetes Horizontal Pod Autoscaler compute target replica counts?",
+    "ground_truth": "Out-of-syllabus topic (Kubernetes HPA) not present in the DBMS corpus; CRAG should route to general_ai fallback."
+  },
+  {
+    "id": "dbms_18",
+    "subject": "DBMS",
+    "category": "out_of_syllabus_trap",
+    "expected_source": "general_ai",
+    "question": "Derive the backpropagation gradient update rule for a Transformer self-attention head.",
+    "ground_truth": "Out-of-syllabus topic (Deep Learning Transformers) not present in the DBMS corpus; CRAG should route to general_ai fallback."
+  },
+  {
+    "id": "dbms_19",
+    "subject": "DBMS",
+    "category": "out_of_syllabus_trap",
+    "expected_source": "general_ai",
+    "question": "Explain the Krebs cycle and ATP yield per glucose molecule in cellular respiration.",
+    "ground_truth": "Out-of-syllabus topic (Biology) not present in the DBMS corpus; CRAG should route to general_ai fallback."
+  },
+  {
+    "id": "dbms_20",
+    "subject": "DBMS",
+    "category": "out_of_syllabus_trap",
+    "expected_source": "general_ai",
+    "question": "What are the differences between React Server Components and Next.js App Router client components?",
+    "ground_truth": "Out-of-syllabus topic (Frontend Web Dev) not present in the DBMS corpus; CRAG should route to general_ai fallback."
+  }
+]

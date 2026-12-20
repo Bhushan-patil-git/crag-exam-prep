@@ -24,6 +24,7 @@ from fastembed import SparseTextEmbedding, TextEmbedding
 from qdrant_client import QdrantClient, models
 
 from app.config import Settings, get_settings
+from app.rag.qdrant_client import get_qdrant_client
 from app.schemas import ChunkMetadata, DocType, QuestionType, Subject
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -102,8 +103,11 @@ def extract_topics(headings: List[str], text: str) -> List[str]:
     return topics[:6]
 
 
-def iter_pdf_files(data_dir: Path, subjects: List[str]) -> Iterable[tuple[Path, DocType, Subject]]:
-    """Yield (pdf_path, doc_type, subject) for all PDFs matching enabled subjects."""
+SUPPORTED_EXTENSIONS = {".pdf", ".docx", ".pptx"}
+
+
+def iter_source_files(data_dir: Path, subjects: List[str]) -> Iterable[tuple[Path, DocType, Subject]]:
+    """Yield (file_path, doc_type, subject) for supported PDF/DOCX/PPTX files."""
     for folder_name, doc_type in DOC_TYPE_FOLDERS.items():
         base = data_dir / folder_name
         if not base.exists():
@@ -113,8 +117,9 @@ def iter_pdf_files(data_dir: Path, subjects: List[str]) -> Iterable[tuple[Path, 
             if not subject_dir.exists():
                 continue
             subject_enum = Subject(subject_str)
-            for pdf_path in sorted(subject_dir.glob("*.pdf")):
-                yield pdf_path, doc_type, subject_enum
+            for file_path in sorted(subject_dir.iterdir()):
+                if file_path.is_file() and file_path.suffix.lower() in SUPPORTED_EXTENSIONS:
+                    yield file_path, doc_type, subject_enum
 
 
 def parse_and_chunk_pdf(
@@ -204,12 +209,12 @@ def upsert_chunks(
 
 def run_ingestion(settings: Settings, subjects: List[str], data_dir: Path) -> None:
     """Run full offline ingestion for the requested subjects."""
-    pdf_items = list(iter_pdf_files(data_dir, subjects))
-    if not pdf_items:
-        logger.warning("No PDFs found under %s for subjects=%s", data_dir, subjects)
+    source_items = list(iter_source_files(data_dir, subjects))
+    if not source_items:
+        logger.warning("No PDF/DOCX/PPTX files found under %s for subjects=%s", data_dir, subjects)
         return
 
-    client = QdrantClient(url=settings.qdrant_url, api_key=settings.qdrant_api_key)
+    client = get_qdrant_client()
     ensure_collection(client, settings.qdrant_collection_name)
 
     converter = DocumentConverter()
@@ -218,8 +223,8 @@ def run_ingestion(settings: Settings, subjects: List[str], data_dir: Path) -> No
     sparse_model = SparseTextEmbedding(model_name=settings.sparse_embedding_model)
 
     total_chunks = 0
-    for pdf_path, doc_type, subject in pdf_items:
-        chunks = parse_and_chunk_pdf(pdf_path, doc_type, subject, converter, chunker)
+    for file_path, doc_type, subject in source_items:
+        chunks = parse_and_chunk_pdf(file_path, doc_type, subject, converter, chunker)
         if chunks:
             upsert_chunks(client, settings.qdrant_collection_name, chunks, dense_model, sparse_model)
             total_chunks += len(chunks)
